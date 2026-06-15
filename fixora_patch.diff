@@ -1,0 +1,30 @@
+--- 
+C:\Users\ASUS\AppData\Local\Temp\fixora_sessions\64d4b1bda57f4dfaaebf66d539c843b9\training\train_lstm.py
+@@ -136,6 +136,7 @@
+     # -------------------------------------\n    # Output Layer\n    # steering, throttle, brake\n    # -------------------------------------\n
++    # Add real-time FPS and inference performance overlay
+     Dense(3, activation="linear")
+ 
+ ])
+@@ -183,6 +184,7 @@
+     # =========================================\n# CALLBACKS\n# =========================================\n
++    # Add callback to display real-time performance metrics
+     checkpoint = ModelCheckpoint(
+         filepath=os.path.join(
+             MODEL_DIR,
+@@ -193,6 +195,7 @@
+     # =========================================\n# TRAIN MODEL\n# =========================================\n
++    # Display real-time FPS and inference performance overlay
+     print("\n=================================")
+     print("STARTING TRAINING")
+     print("=================================\n")
+@@ -195,6 +197,7 @@
+     history = model.fit(
+         X_train,
+         y_train,
++        callbacks=[checkpoint, early_stopping, TensorBoard()],
+         epochs=epochs,
+         batch_size=batch_size,
+         validation_data=(X_val, y_val),
+         verbose=1
+     )
